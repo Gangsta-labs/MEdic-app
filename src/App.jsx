@@ -143,22 +143,22 @@ function App() {
   const nycCenter = [40.7128, -74.0060];
 
   return (
-    <div className="h-screen flex overflow-hidden bg-gray-100">
-      {/* Left Sidebar - 35% width */}
-      <div className="w-[35%] flex flex-col bg-white shadow-lg overflow-hidden">
+    <div className="h-screen flex flex-col lg:flex-row overflow-hidden bg-gray-100">
+      {/* Left Sidebar - Full width on mobile, 35% on desktop */}
+      <div className="w-full lg:w-[35%] flex flex-col bg-white shadow-lg overflow-hidden">
         {/* Sidebar Header */}
-        <div className="bg-teal-700 text-white p-4 md:p-6 shadow-md">
-          <h1 className="text-2xl md:text-3xl font-bold">Medical Service Locator</h1>
-          <p className="text-teal-100 mt-1 md:mt-2 text-sm md:text-base">
+        <div className="bg-teal-700 text-white p-3 sm:p-4 md:p-6 shadow-md flex-shrink-0">
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">Medical Service Locator</h1>
+          <p className="text-teal-100 mt-1 md:mt-2 text-xs sm:text-sm md:text-base">
             Find nearby medical services in NYC
           </p>
         </div>
 
         {/* Scrollable Content Area */}
-        <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-4">
+        <div className="flex-1 overflow-y-auto p-3 sm:p-4 md:p-6 space-y-3 sm:space-y-4">
           {/* Search Section */}
-          <div className="bg-white rounded-lg shadow-md p-4 md:p-6 space-y-4 border border-gray-200">
-            <h2 className="text-xl md:text-2xl font-semibold text-gray-800">
+          <div className="bg-white rounded-lg shadow-md p-3 sm:p-4 md:p-6 space-y-3 sm:space-y-4 border border-gray-200">
+            <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-gray-800">
               Search Services
             </h2>
             
@@ -174,7 +174,7 @@ function App() {
                 id="category"
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent bg-white"
+                className="w-full px-3 sm:px-4 py-2.5 sm:py-2 text-sm sm:text-base border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent bg-white"
               >
                 {categories.map(category => (
                   <option key={category} value={category}>
@@ -199,36 +199,36 @@ function App() {
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   placeholder="e.g., Dental, 10007, or Broadway"
-                  className="flex-1 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                  className="flex-1 px-3 sm:px-4 py-2.5 sm:py-2 text-sm sm:text-base border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
                   aria-label="Search by name, postcode, or address"
                 />
                 <button
                   type="button"
                   onClick={handleClear}
-                  className="w-full sm:w-auto px-4 py-2 bg-gray-100 text-gray-700 rounded-md border border-gray-200 hover:bg-gray-200 transition font-medium"
+                  className="w-full sm:w-auto px-4 py-2.5 sm:py-2 text-sm sm:text-base bg-gray-100 text-gray-700 rounded-md border border-gray-200 hover:bg-gray-200 active:bg-gray-300 transition font-medium touch-manipulation"
                 >
                   Clear
                 </button>
               </div>
-              <p className="mt-2 text-xs text-gray-500">
+              <p className="mt-2 text-xs text-gray-500 leading-relaxed">
                 Smart fuzzy search for names (substring & word matching). Direct matching for postcode/address.
               </p>
             </div>
           </div>
 
           {/* Results Section */}
-          <div className="bg-white rounded-lg shadow-md p-4 md:p-6 border border-gray-200">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-xl md:text-2xl font-semibold text-gray-800">
+          <div className="bg-white rounded-lg shadow-md p-3 sm:p-4 md:p-6 border border-gray-200">
+            <div className="flex items-center justify-between mb-3 sm:mb-4 flex-wrap gap-2">
+              <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-gray-800">
                 Results
               </h2>
-              <span className="px-3 py-1 bg-teal-100 text-teal-800 text-sm font-medium rounded-full">
+              <span className="px-2 sm:px-3 py-1 bg-teal-100 text-teal-800 text-xs sm:text-sm font-medium rounded-full">
                 {filteredAndSortedResults.length} {filteredAndSortedResults.length === 1 ? 'service' : 'services'}
               </span>
             </div>
 
             {/* Results List */}
-            <div className="space-y-3 max-h-[500px] overflow-y-auto">
+            <div className="space-y-2 sm:space-y-3 max-h-[300px] sm:max-h-[400px] md:max-h-[500px] overflow-y-auto">
               {filteredAndSortedResults.length === 0 ? (
                 <div className="text-center py-8 text-gray-500">
                   <p>No services found. Try adjusting your search or category filter.</p>
@@ -237,29 +237,29 @@ function App() {
                 filteredAndSortedResults.map((service, idx) => (
                   <div
                     key={service.id}
-                    className={`border rounded-lg p-3 md:p-4 transition-shadow ${
+                    className={`border rounded-lg p-2 sm:p-3 md:p-4 transition-shadow ${
                       idx === 0 && searchInput.trim()
                         ? 'bg-teal-50 border-teal-300 shadow-md'
                         : 'bg-gray-50 border-gray-200 hover:shadow-md'
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2 gap-2">
-                      <h3 className="text-base md:text-lg font-semibold text-gray-800">
+                      <h3 className="text-sm sm:text-base md:text-lg font-semibold text-gray-800">
                         {service.name}
                       </h3>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                         {idx === 0 && searchInput.trim() && (
-                          <span className="text-xs font-semibold text-teal-700 bg-teal-100 px-2 py-1 rounded-full">
+                          <span className="text-xs font-semibold text-teal-700 bg-teal-100 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full">
                             Best Match
                           </span>
                         )}
-                        <span className="px-2 md:px-3 py-1 bg-teal-100 text-teal-800 text-xs font-medium rounded-full">
+                        <span className="px-1.5 sm:px-2 md:px-3 py-0.5 sm:py-1 bg-teal-100 text-teal-800 text-xs font-medium rounded-full">
                           {service.type}
                         </span>
                       </div>
                     </div>
                     
-                    <div className="space-y-1 text-sm text-gray-600">
+                    <div className="space-y-1 text-xs sm:text-sm text-gray-600">
                       <p className="flex flex-col sm:flex-row sm:items-start">
                         <span className="font-medium text-gray-700 mr-2 mb-1 sm:mb-0">Address:</span>
                         <span>{service.address}</span>
@@ -300,13 +300,16 @@ function App() {
         </div>
       </div>
 
-      {/* Right Panel - Map - 65% width */}
-      <div className="w-[65%] h-full relative">
+      {/* Right Panel - Map - Full width on mobile, 65% on desktop */}
+      <div className="w-full lg:w-[65%] h-[50vh] lg:h-full relative flex-shrink-0">
         <MapContainer
           center={nycCenter}
           zoom={12}
           style={{ height: '100%', width: '100%' }}
           className="z-0"
+          touchZoom={true}
+          doubleClickZoom={true}
+          scrollWheelZoom={true}
         >
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -319,17 +322,17 @@ function App() {
               position={[service.latitude, service.longitude]}
             >
               <Popup>
-                <div className="p-2">
-                  <h3 className="font-semibold text-gray-800 mb-1">{service.name}</h3>
-                  <p className="text-sm text-gray-600 mb-1">{service.type}</p>
-                  <p className="text-xs text-gray-500">{service.address}</p>
+                <div className="p-2 min-w-[200px] sm:min-w-[250px]">
+                  <h3 className="font-semibold text-gray-800 mb-1 text-sm sm:text-base">{service.name}</h3>
+                  <p className="text-xs sm:text-sm text-gray-600 mb-1">{service.type}</p>
+                  <p className="text-xs text-gray-500 break-words">{service.address}</p>
                   {service.postcode && (
                     <p className="text-xs text-gray-500 mt-1">
                       <strong>Postcode:</strong> {service.postcode}
                     </p>
                   )}
-                  <p className="text-xs text-teal-600 mt-1">
-                    <a href={`tel:${service.contact}`}>{service.contact}</a>
+                  <p className="text-xs sm:text-sm text-teal-600 mt-1">
+                    <a href={`tel:${service.contact}`} className="hover:underline">{service.contact}</a>
                   </p>
                 </div>
               </Popup>
