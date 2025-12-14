@@ -37,13 +37,49 @@ function App() {
       return filtered;
     }
 
-    // Step 3: Calculate Levenshtein distance for each service
+    // Step 3: Calculate Levenshtein distance for each service with hybrid scoring
     const scored = filtered.map(service => {
-      // Prefer postcode field if available, otherwise use address
-      const targetField = service.postcode || service.address || '';
-      const normalizedTarget = targetField.replace(/\s/g, '').toUpperCase();
+      // Helper function to calculate smart fuzzy distance for service names
+      const calculateNameDistance = (name, input) => {
+        const normalizedName = (name || '').replace(/\s/g, '').toUpperCase();
+        
+        // Substring Priority: If name includes input, it's a perfect match (distance 0)
+        if (normalizedName.includes(input)) {
+          return 0;
+        }
+        
+        // Word Tokenization: Split name into words and find best match
+        // Split by spaces and common separators, then filter out empty strings
+        const words = name.split(/[\s\-_]+/).filter(word => word.length > 0);
+        
+        if (words.length === 0) {
+          // Fallback to direct comparison if no words found
+          return levenshtein(input, normalizedName);
+        }
+        
+        // Calculate distance against each word and take the minimum
+        const wordDistances = words.map(word => {
+          const normalizedWord = word.replace(/\s/g, '').toUpperCase();
+          return levenshtein(input, normalizedWord);
+        });
+        
+        return Math.min(...wordDistances);
+      };
       
-      const distance = levenshtein(normalizedInput, normalizedTarget);
+      // Calculate distance for name (smart fuzzy search)
+      const normalizedName = (service.name || '').replace(/\s/g, '').toUpperCase();
+      const distName = calculateNameDistance(service.name, normalizedInput);
+      
+      // Calculate distance for postcode (direct comparison)
+      const normalizedPostcode = (service.postcode || '').replace(/\s/g, '').toUpperCase();
+      const distPostcode = normalizedPostcode ? levenshtein(normalizedInput, normalizedPostcode) : Infinity;
+      
+      // Calculate distance for address (direct comparison)
+      const normalizedAddress = (service.address || '').replace(/\s/g, '').toUpperCase();
+      const distAddress = normalizedAddress ? levenshtein(normalizedInput, normalizedAddress) : Infinity;
+      
+      // Final score: best (lowest) score across all three fields
+      const distance = Math.min(distName, distPostcode, distAddress);
       const exactMatch = distance === 0;
       
       return {
@@ -120,7 +156,7 @@ function App() {
                 htmlFor="search" 
                 className="block text-sm font-medium text-gray-700 mb-2"
               >
-                Search by Postcode or Address
+                Search by Name, Postcode, or Address
               </label>
               <div className="flex flex-col sm:flex-row gap-2">
                 <input
@@ -128,9 +164,9 @@ function App() {
                   id="search"
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
-                  placeholder="e.g., 10007 or 10012"
+                  placeholder="e.g., Dental, 10007, or Broadway"
                   className="flex-1 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
-                  aria-label="Search by postcode or address"
+                  aria-label="Search by name, postcode, or address"
                 />
                 <button
                   type="button"
@@ -141,7 +177,7 @@ function App() {
                 </button>
               </div>
               <p className="mt-2 text-xs text-gray-500">
-                Search is optimized with space normalization and Levenshtein distance matching
+                Smart fuzzy search for names (substring & word matching). Direct matching for postcode/address.
               </p>
             </div>
           </div>
