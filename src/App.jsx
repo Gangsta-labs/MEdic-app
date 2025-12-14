@@ -96,7 +96,41 @@ function App() {
       return a.distance - b.distance;
     });
 
-    return scored;
+    // Step 5: Apply relevance threshold filter
+    // Keep items only if they meet relevance criteria
+    const relevanceThreshold = 3;
+    const relevantResults = scored.filter(service => {
+      // Edge case: If search input is empty, show all items (already handled earlier, but double-check)
+      if (!normalizedInput) {
+        return true;
+      }
+
+      // Keep if it's an exact match
+      if (service.exactMatch) {
+        return true;
+      }
+
+      // Keep if it contains the search string as a substring in any field
+      const normalizedName = (service.name || '').replace(/\s/g, '').toUpperCase();
+      const normalizedPostcode = (service.postcode || '').replace(/\s/g, '').toUpperCase();
+      const normalizedAddress = (service.address || '').replace(/\s/g, '').toUpperCase();
+      
+      if (normalizedName.includes(normalizedInput) || 
+          normalizedPostcode.includes(normalizedInput) || 
+          normalizedAddress.includes(normalizedInput)) {
+        return true;
+      }
+
+      // Keep if Levenshtein distance is low (<= 3) - allows for small typos
+      if (service.distance <= relevanceThreshold) {
+        return true;
+      }
+
+      // Otherwise, filter out (not relevant enough)
+      return false;
+    });
+
+    return relevantResults;
   }, [allServices, selectedCategory, searchInput]);
 
   // Clear search and category
