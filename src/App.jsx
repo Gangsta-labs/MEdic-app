@@ -1,105 +1,274 @@
-import { useState } from 'react';
-import PostcodeSearch from './components/PostcodeSearch';
-import ServiceResults from './components/ServiceResults';
+import { useMemo, useState } from 'react';
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import { mockServices } from './data';
-import { calculateDistance } from './utils/distance';
+import { levenshtein } from './utils/levenshtein';
+import L from 'leaflet';
+
+// Fix for default marker icons in Leaflet with webpack/vite
+delete L.Icon.Default.prototype._getIconUrl;
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png',
+  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png',
+  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
+});
 
 function App() {
   // State management
-  const [inputPostcode, setInputPostcode] = useState('');
+  const [searchInput, setSearchInput] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('All');
   const [allServices] = useState(mockServices);
-  const [postcodeCoordinates, setPostcodeCoordinates] = useState(null);
-  const [results, setResults] = useState([]);
 
-  /**
-   * Handle search function
-   * 
-   * This function is triggered when a postcode is submitted.
-   * It performs the following steps:
-   * 1. Mock geo-lookup: Uses fixed coordinates (51.5074, 0.1278) for any postcode
-   * 2. Calculation: Iterates through all services and calculates distance using Haversine formula
-   * 3. Sorting: Sorts services by distance (ascending, closest first)
-   * 4. State Update: Updates results state to trigger display
-   * 
-   * @param {string} postcode - The user-entered UK postcode
-   */
-  const handleSearch = (postcode) => {
-    // Store the input postcode
-    setInputPostcode(postcode);
+  // Get unique categories from services
+  const categories = useMemo(() => {
+    const uniqueCategories = ['All', ...new Set(allServices.map(service => service.category))];
+    return uniqueCategories;
+  }, [allServices]);
 
-    // Mock Geo-Lookup: Skip external Postcode API call
-    // For testing, assume any postcode converts to fixed London coordinates
-    const fixedLat = 51.5074;
-    const fixedLon = 0.1278;
-    
-    setPostcodeCoordinates({ lat: fixedLat, lon: fixedLon });
+  // Optimized search with category filter, normalization, and Levenshtein distance
+  const filteredAndSortedResults = useMemo(() => {
+    // Step 1: Filter by category
+    let filtered = selectedCategory === 'All' 
+      ? allServices 
+      : allServices.filter(service => service.category === selectedCategory);
 
-    // Calculate distance for each service
-    const servicesWithDistance = allServices.map(service => {
-      const distance = calculateDistance(
-        fixedLat,
-        fixedLon,
-        service.latitude,
-        service.longitude
-      );
+    // Step 2: If no search input, return filtered results
+    const normalizedInput = searchInput.trim().replace(/\s/g, '').toUpperCase();
+    if (!normalizedInput) {
+      return filtered;
+    }
+
+    // Step 3: Calculate Levenshtein distance for each service
+    const scored = filtered.map(service => {
+      // Prefer postcode field if available, otherwise use address
+      const targetField = service.postcode || service.address || '';
+      const normalizedTarget = targetField.replace(/\s/g, '').toUpperCase();
+      
+      const distance = levenshtein(normalizedInput, normalizedTarget);
+      const exactMatch = distance === 0;
       
       return {
         ...service,
-        distance: distance
+        distance,
+        exactMatch
       };
     });
 
-    // Sort by distance (ascending, closest first)
-    const sortedServices = servicesWithDistance.sort((a, b) => {
+    // Step 4: Sort by exact match first, then by distance (ascending)
+    scored.sort((a, b) => {
+      if (a.exactMatch && !b.exactMatch) return -1;
+      if (!a.exactMatch && b.exactMatch) return 1;
       return a.distance - b.distance;
     });
 
-    // Update results state to trigger display
-    setResults(sortedServices);
+    return scored;
+  }, [allServices, selectedCategory, searchInput]);
+
+  // Clear search and category
+  const handleClear = () => {
+    setSearchInput('');
+    setSelectedCategory('All');
   };
 
-  // Layout: header + growable main + sticky footer
+  // NYC coordinates (40.7128, -74.0060)
+  const nycCenter = [40.7128, -74.0060];
+
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col">
-      {/* Header */}
-      <header className="bg-blue-700 text-white shadow-lg">
-        <div className="container mx-auto px-4 py-4 md:py-6">
-          <h1 className="text-2xl md:text-3xl font-bold">NHS Service Locator</h1>
-          <p className="text-blue-100 mt-1 md:mt-2 text-sm md:text-base">Find nearby patient services by postcode</p>
+    <div className="h-screen flex overflow-hidden bg-gray-100">
+      {/* Left Sidebar - 35% width */}
+      <div className="w-[35%] flex flex-col bg-white shadow-lg overflow-hidden">
+        {/* Sidebar Header */}
+        <div className="bg-teal-700 text-white p-4 md:p-6 shadow-md">
+          <h1 className="text-2xl md:text-3xl font-bold">Medical Service Locator</h1>
+          <p className="text-teal-100 mt-1 md:mt-2 text-sm md:text-base">
+            Find nearby medical services in NYC
+          </p>
         </div>
-      </header>
 
-      {/* Main Content */}
-      {/* Main results area grows to push footer down */}
-      <main className="container mx-auto px-4 py-4 md:py-8 max-w-4xl flex-grow">
-        <PostcodeSearch onSearch={handleSearch} />
-        
-        {results.length > 0 && (
-          <ServiceResults services={results} />
-        )}
+        {/* Scrollable Content Area */}
+        <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-4">
+          {/* Search Section */}
+          <div className="bg-white rounded-lg shadow-md p-4 md:p-6 space-y-4 border border-gray-200">
+            <h2 className="text-xl md:text-2xl font-semibold text-gray-800">
+              Search Services
+            </h2>
+            
+            {/* Category Filter Dropdown */}
+            <div>
+              <label 
+                htmlFor="category" 
+                className="block text-sm font-medium text-gray-700 mb-2"
+              >
+                Category
+              </label>
+              <select
+                id="category"
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent bg-white"
+              >
+                {categories.map(category => (
+                  <option key={category} value={category}>
+                    {category}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-        {results.length === 0 && inputPostcode && (
-          <div className="bg-white rounded-lg shadow-md p-4 md:p-6 text-center text-gray-600">
-            <p>No services found. Please try a different postcode.</p>
+            {/* Search Input */}
+            <div>
+              <label 
+                htmlFor="search" 
+                className="block text-sm font-medium text-gray-700 mb-2"
+              >
+                Search by Postcode or Address
+              </label>
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="text"
+                  id="search"
+                  value={searchInput}
+                  onChange={(e) => setSearchInput(e.target.value)}
+                  placeholder="e.g., 10007 or 10012"
+                  className="flex-1 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                  aria-label="Search by postcode or address"
+                />
+                <button
+                  type="button"
+                  onClick={handleClear}
+                  className="w-full sm:w-auto px-4 py-2 bg-gray-100 text-gray-700 rounded-md border border-gray-200 hover:bg-gray-200 transition font-medium"
+                >
+                  Clear
+                </button>
+              </div>
+              <p className="mt-2 text-xs text-gray-500">
+                Search is optimized with space normalization and Levenshtein distance matching
+              </p>
+            </div>
           </div>
-        )}
 
-        {!inputPostcode && (
-          <div className="bg-white rounded-lg shadow-md p-4 md:p-6 text-center text-gray-600">
-            <p>Enter a postcode above to search for nearby services.</p>
+          {/* Results Section */}
+          <div className="bg-white rounded-lg shadow-md p-4 md:p-6 border border-gray-200">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-xl md:text-2xl font-semibold text-gray-800">
+                Results
+              </h2>
+              <span className="px-3 py-1 bg-teal-100 text-teal-800 text-sm font-medium rounded-full">
+                {filteredAndSortedResults.length} {filteredAndSortedResults.length === 1 ? 'service' : 'services'}
+              </span>
+            </div>
+
+            {/* Results List */}
+            <div className="space-y-3 max-h-[500px] overflow-y-auto">
+              {filteredAndSortedResults.length === 0 ? (
+                <div className="text-center py-8 text-gray-500">
+                  <p>No services found. Try adjusting your search or category filter.</p>
+                </div>
+              ) : (
+                filteredAndSortedResults.map((service, idx) => (
+                  <div
+                    key={service.id}
+                    className={`border rounded-lg p-3 md:p-4 transition-shadow ${
+                      idx === 0 && searchInput.trim()
+                        ? 'bg-teal-50 border-teal-300 shadow-md'
+                        : 'bg-gray-50 border-gray-200 hover:shadow-md'
+                    }`}
+                  >
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2 gap-2">
+                      <h3 className="text-base md:text-lg font-semibold text-gray-800">
+                        {service.name}
+                      </h3>
+                      <div className="flex items-center gap-2">
+                        {idx === 0 && searchInput.trim() && (
+                          <span className="text-xs font-semibold text-teal-700 bg-teal-100 px-2 py-1 rounded-full">
+                            Best Match
+                          </span>
+                        )}
+                        <span className="px-2 md:px-3 py-1 bg-teal-100 text-teal-800 text-xs font-medium rounded-full">
+                          {service.type}
+                        </span>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-1 text-sm text-gray-600">
+                      <p className="flex flex-col sm:flex-row sm:items-start">
+                        <span className="font-medium text-gray-700 mr-2 mb-1 sm:mb-0">Address:</span>
+                        <span>{service.address}</span>
+                      </p>
+                      {service.postcode && (
+                        <p className="flex flex-col sm:flex-row sm:items-center">
+                          <span className="font-medium text-gray-700 mr-2 mb-1 sm:mb-0">Postcode:</span>
+                          <span className="text-gray-800 font-medium">{service.postcode}</span>
+                        </p>
+                      )}
+                      <p className="flex flex-col sm:flex-row sm:items-center">
+                        <span className="font-medium text-gray-700 mr-2 mb-1 sm:mb-0">Contact:</span>
+                        <a 
+                          href={`tel:${service.contact}`}
+                          className="text-teal-600 hover:text-teal-800 hover:underline"
+                        >
+                          {service.contact}
+                        </a>
+                      </p>
+                      {searchInput.trim() && (
+                        <p className="flex flex-col sm:flex-row sm:items-center">
+                          <span className="font-medium text-gray-700 mr-2 mb-1 sm:mb-0">Match:</span>
+                          <span className="text-gray-800">
+                            {service.exactMatch ? (
+                              <span className="text-green-600 font-semibold">Exact match</span>
+                            ) : (
+                              `Distance: ${service.distance}`
+                            )}
+                          </span>
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
           </div>
-        )}
-      </main>
-
-      {/* Footer */}
-      <footer className="bg-gray-800 text-gray-300 mt-auto">
-        <div className="container mx-auto px-4 py-4 md:py-6 text-center text-xs md:text-sm">
-          <p>NHS Service Locator - For healthcare professionals</p>
         </div>
-      </footer>
+      </div>
+
+      {/* Right Panel - Map - 65% width */}
+      <div className="w-[65%] h-full relative">
+        <MapContainer
+          center={nycCenter}
+          zoom={12}
+          style={{ height: '100%', width: '100%' }}
+          className="z-0"
+        >
+          <TileLayer
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          />
+          {/* Render markers for filtered results */}
+          {filteredAndSortedResults.map((service) => (
+            <Marker
+              key={service.id}
+              position={[service.latitude, service.longitude]}
+            >
+              <Popup>
+                <div className="p-2">
+                  <h3 className="font-semibold text-gray-800 mb-1">{service.name}</h3>
+                  <p className="text-sm text-gray-600 mb-1">{service.type}</p>
+                  <p className="text-xs text-gray-500">{service.address}</p>
+                  {service.postcode && (
+                    <p className="text-xs text-gray-500 mt-1">
+                      <strong>Postcode:</strong> {service.postcode}
+                    </p>
+                  )}
+                  <p className="text-xs text-teal-600 mt-1">
+                    <a href={`tel:${service.contact}`}>{service.contact}</a>
+                  </p>
+                </div>
+              </Popup>
+            </Marker>
+          ))}
+        </MapContainer>
+      </div>
     </div>
   );
 }
 
 export default App;
-

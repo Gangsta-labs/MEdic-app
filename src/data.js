@@ -1,445 +1,540 @@
-// Mock data for NHS Service Locator
-// Each service contains: name, type, address, contact, latitude, longitude
+// Mock data for Medical Service Locator (NYC)
+// Each service contains: name, type, category, address, postcode, contact, latitude, longitude
 
 export const mockServices = [
-  // GP Services (10+)
+  // GP Services (12)
   {
     id: 1,
-    name: "Central London Medical Practice",
+    name: "Central Manhattan Medical Practice",
     type: "GP",
-    address: "123 High Street, London, SW1A 1AA",
-    contact: "020 7123 4567",
-    latitude: 51.5074,
-    longitude: 0.1278
+    category: "GP",
+    address: "123 Broadway, New York, NY 10007",
+    postcode: "10007",
+    contact: "(212) 555-0101",
+    latitude: 40.7128,
+    longitude: -74.0060
   },
   {
     id: 2,
-    name: "Westminster Health Centre",
+    name: "West Village Health Centre",
     type: "GP",
-    address: "45 Victoria Street, London, SW1E 6QT",
-    contact: "020 7222 1234",
-    latitude: 51.4950,
-    longitude: 0.1350
+    category: "GP",
+    address: "45 Bleecker Street, New York, NY 10012",
+    postcode: "10012",
+    contact: "(212) 555-0102",
+    latitude: 40.7280,
+    longitude: -74.0000
   },
   {
     id: 3,
-    name: "Thames Medical Practice",
+    name: "East River Medical Practice",
     type: "GP",
-    address: "78 Embankment Road, London, SE1 7RT",
-    contact: "020 7401 2345",
-    latitude: 51.5078,
-    longitude: 0.1200
+    category: "GP",
+    address: "78 Water Street, New York, NY 10005",
+    postcode: "10005",
+    contact: "(212) 555-0103",
+    latitude: 40.7070,
+    longitude: -74.0030
   },
   {
     id: 4,
-    name: "City Health Clinic",
+    name: "Financial District Health Clinic",
     type: "GP",
-    address: "12 Fleet Street, London, EC4Y 1AA",
-    contact: "020 7353 4567",
-    latitude: 51.5136,
-    longitude: 0.1100
+    category: "GP",
+    address: "12 Wall Street, New York, NY 10005",
+    postcode: "10005",
+    contact: "(212) 555-0104",
+    latitude: 40.7074,
+    longitude: -74.0113
   },
   {
     id: 5,
-    name: "Covent Garden Surgery",
+    name: "SoHo Medical Center",
     type: "GP",
-    address: "56 Long Acre, London, WC2E 9JT",
-    contact: "020 7836 7890",
-    latitude: 51.5125,
-    longitude: 0.1230
+    category: "GP",
+    address: "56 Spring Street, New York, NY 10012",
+    postcode: "10012",
+    contact: "(212) 555-0105",
+    latitude: 40.7220,
+    longitude: -74.0000
   },
   {
     id: 6,
-    name: "Soho Medical Centre",
+    name: "Greenwich Village Medical",
     type: "GP",
-    address: "34 Old Compton Street, London, W1D 4TP",
-    contact: "020 7437 2345",
-    latitude: 51.5130,
-    longitude: 0.1320
+    category: "GP",
+    address: "34 West 4th Street, New York, NY 10012",
+    postcode: "10012",
+    contact: "(212) 555-0106",
+    latitude: 40.7290,
+    longitude: -74.0005
   },
   {
     id: 7,
-    name: "Regent's Park Health Practice",
+    name: "Upper East Side Health Practice",
     type: "GP",
-    address: "89 Marylebone High Street, London, W1U 4RX",
-    contact: "020 7486 3456",
-    latitude: 51.5200,
-    longitude: 0.1500
+    category: "GP",
+    address: "89 Lexington Avenue, New York, NY 10021",
+    postcode: "10021",
+    contact: "(212) 555-0107",
+    latitude: 40.7730,
+    longitude: -73.9560
   },
   {
     id: 8,
-    name: "Kings Cross Medical",
+    name: "Midtown Medical Center",
     type: "GP",
-    address: "23 Euston Road, London, NW1 2SD",
-    contact: "020 7387 4567",
-    latitude: 51.5300,
-    longitude: 0.1230
+    category: "GP",
+    address: "23 5th Avenue, New York, NY 10016",
+    postcode: "10016",
+    contact: "(212) 555-0108",
+    latitude: 40.7480,
+    longitude: -73.9850
   },
   {
     id: 9,
-    name: "Camden Health Centre",
+    name: "Chelsea Health Centre",
     type: "GP",
-    address: "67 Camden High Street, London, NW1 7JE",
-    contact: "020 7387 5678",
-    latitude: 51.5400,
-    longitude: 0.1300
+    category: "GP",
+    address: "67 8th Avenue, New York, NY 10011",
+    postcode: "10011",
+    contact: "(212) 555-0109",
+    latitude: 40.7420,
+    longitude: -74.0000
   },
   {
     id: 10,
-    name: "Islington Medical Practice",
+    name: "Upper West Side Medical",
     type: "GP",
-    address: "45 Upper Street, London, N1 0PN",
-    contact: "020 7359 6789",
-    latitude: 51.5350,
-    longitude: 0.1050
+    category: "GP",
+    address: "45 Columbus Avenue, New York, NY 10023",
+    postcode: "10023",
+    contact: "(212) 555-0110",
+    latitude: 40.7780,
+    longitude: -73.9800
   },
   {
     id: 11,
-    name: "Hackney Health Clinic",
+    name: "Harlem Health Clinic",
     type: "GP",
-    address: "12 Mare Street, London, E8 4RT",
-    contact: "020 8525 7890",
-    latitude: 51.5450,
-    longitude: 0.0550
+    category: "GP",
+    address: "12 125th Street, New York, NY 10027",
+    postcode: "10027",
+    contact: "(212) 555-0111",
+    latitude: 40.8070,
+    longitude: -73.9500
   },
   {
     id: 12,
-    name: "Tower Bridge Medical",
+    name: "Brooklyn Heights Medical",
     type: "GP",
-    address: "89 Tower Bridge Road, London, SE1 3TW",
-    contact: "020 7403 8901",
-    latitude: 51.5045,
-    longitude: 0.0750
+    category: "GP",
+    address: "89 Montague Street, Brooklyn, NY 11201",
+    postcode: "11201",
+    contact: "(718) 555-0112",
+    latitude: 40.6960,
+    longitude: -73.9960
   },
   
-  // School/Nursery Services (10+)
+  // School/Nursery Services (12)
   {
     id: 13,
-    name: "Westminster Primary School",
+    name: "Manhattan Primary School",
     type: "School/Nursery",
-    address: "45 Dean Street, London, W1D 5DQ",
-    contact: "020 7437 1234",
-    latitude: 51.5120,
-    longitude: 0.1330
+    category: "School/Nursery",
+    address: "45 Park Avenue, New York, NY 10016",
+    postcode: "10016",
+    contact: "(212) 555-0201",
+    latitude: 40.7500,
+    longitude: -73.9780
   },
   {
     id: 14,
-    name: "Little Stars Nursery",
+    name: "Little Stars Daycare",
     type: "School/Nursery",
-    address: "23 Oxford Street, London, W1D 2BS",
-    contact: "020 7636 2345",
-    latitude: 51.5150,
-    longitude: 0.1410
+    category: "School/Nursery",
+    address: "23 Madison Avenue, New York, NY 10010",
+    postcode: "10010",
+    contact: "(212) 555-0202",
+    latitude: 40.7400,
+    longitude: -73.9850
   },
   {
     id: 15,
-    name: "Thames Valley School",
+    name: "East Side Academy",
     type: "School/Nursery",
-    address: "67 Southwark Street, London, SE1 1UN",
-    contact: "020 7403 3456",
-    latitude: 51.5050,
-    longitude: 0.0900
+    category: "School/Nursery",
+    address: "67 1st Avenue, New York, NY 10003",
+    postcode: "10003",
+    contact: "(212) 555-0203",
+    latitude: 40.7300,
+    longitude: -73.9850
   },
   {
     id: 16,
-    name: "City Academy",
+    name: "Downtown Learning Center",
     type: "School/Nursery",
-    address: "34 Moorgate, London, EC2R 6DA",
-    contact: "020 7600 4567",
-    latitude: 51.5180,
-    longitude: 0.0880
+    category: "School/Nursery",
+    address: "34 Canal Street, New York, NY 10002",
+    postcode: "10002",
+    contact: "(212) 555-0204",
+    latitude: 40.7170,
+    longitude: -73.9920
   },
   {
     id: 17,
-    name: "Happy Kids Nursery",
+    name: "Happy Kids Preschool",
     type: "School/Nursery",
-    address: "12 Covent Garden, London, WC2E 8RF",
-    contact: "020 7836 5678",
-    latitude: 51.5115,
-    longitude: 0.1235
+    category: "School/Nursery",
+    address: "12 Houston Street, New York, NY 10014",
+    postcode: "10014",
+    contact: "(212) 555-0205",
+    latitude: 40.7250,
+    longitude: -74.0020
   },
   {
     id: 18,
-    name: "Regent's Park School",
+    name: "Central Park School",
     type: "School/Nursery",
-    address: "89 Baker Street, London, W1U 6RJ",
-    contact: "020 7486 6789",
-    latitude: 51.5220,
-    longitude: 0.1550
+    category: "School/Nursery",
+    address: "89 Central Park West, New York, NY 10023",
+    postcode: "10023",
+    contact: "(212) 555-0206",
+    latitude: 40.7820,
+    longitude: -73.9700
   },
   {
     id: 19,
-    name: "Camden Primary School",
+    name: "Chelsea Primary School",
     type: "School/Nursery",
-    address: "45 Camden Road, London, NW1 9DP",
-    contact: "020 7387 7890",
-    latitude: 51.5420,
-    longitude: 0.1280
+    category: "School/Nursery",
+    address: "45 7th Avenue, New York, NY 10011",
+    postcode: "10011",
+    contact: "(212) 555-0207",
+    latitude: 40.7450,
+    longitude: -73.9980
   },
   {
     id: 20,
     name: "Bright Start Nursery",
     type: "School/Nursery",
-    address: "23 Islington High Street, London, N1 9LH",
-    contact: "020 7359 8901",
-    latitude: 51.5360,
-    longitude: 0.1060
+    category: "School/Nursery",
+    address: "23 3rd Avenue, New York, NY 10003",
+    postcode: "10003",
+    contact: "(212) 555-0208",
+    latitude: 40.7320,
+    longitude: -73.9880
   },
   {
     id: 21,
-    name: "Kings Cross Academy",
+    name: "Upper Manhattan Academy",
     type: "School/Nursery",
-    address: "56 York Way, London, N1 9AB",
-    contact: "020 7278 9012",
-    latitude: 51.5320,
-    longitude: 0.1220
+    category: "School/Nursery",
+    address: "56 Amsterdam Avenue, New York, NY 10024",
+    postcode: "10024",
+    contact: "(212) 555-0209",
+    latitude: 40.7900,
+    longitude: -73.9750
   },
   {
     id: 22,
-    name: "Greenwich School",
+    name: "Brooklyn Heights School",
     type: "School/Nursery",
-    address: "78 Greenwich High Road, London, SE10 8JA",
-    contact: "020 8858 0123",
-    latitude: 51.4780,
-    longitude: 0.0000
+    category: "School/Nursery",
+    address: "78 Henry Street, Brooklyn, NY 11201",
+    postcode: "11201",
+    contact: "(718) 555-0210",
+    latitude: 40.6980,
+    longitude: -73.9950
   },
   {
     id: 23,
-    name: "Tower Bridge Primary",
+    name: "Queens Primary School",
     type: "School/Nursery",
-    address: "34 Tooley Street, London, SE1 2QN",
-    contact: "020 7403 1234",
-    latitude: 51.5040,
-    longitude: 0.0800
+    category: "School/Nursery",
+    address: "34 Queens Boulevard, Queens, NY 11101",
+    postcode: "11101",
+    contact: "(718) 555-0211",
+    latitude: 40.7500,
+    longitude: -73.9400
   },
   {
     id: 24,
-    name: "Hackney Community School",
+    name: "Bronx Community School",
     type: "School/Nursery",
-    address: "12 Broadway Market, London, E8 4QJ",
-    contact: "020 8525 2345",
-    latitude: 51.5430,
-    longitude: 0.0560
+    category: "School/Nursery",
+    address: "12 Grand Concourse, Bronx, NY 10451",
+    postcode: "10451",
+    contact: "(718) 555-0212",
+    latitude: 40.8200,
+    longitude: -73.9200
   },
   
-  // Dentist Services (10+)
+  // Dentist Services (12)
   {
     id: 25,
-    name: "Westminster Dental Practice",
+    name: "Manhattan Dental Practice",
     type: "Dentist",
-    address: "45 Victoria Street, London, SW1E 6QT",
-    contact: "020 7222 3456",
-    latitude: 51.4955,
-    longitude: 0.1355
+    category: "Dentist",
+    address: "45 Broadway, New York, NY 10006",
+    postcode: "10006",
+    contact: "(212) 555-0301",
+    latitude: 40.7080,
+    longitude: -74.0130
   },
   {
     id: 26,
-    name: "Central London Dental Care",
+    name: "Central Park Dental Care",
     type: "Dentist",
-    address: "123 Regent Street, London, W1B 4EW",
-    contact: "020 7434 4567",
-    latitude: 51.5100,
-    longitude: 0.1400
+    category: "Dentist",
+    address: "123 5th Avenue, New York, NY 10003",
+    postcode: "10003",
+    contact: "(212) 555-0302",
+    latitude: 40.7330,
+    longitude: -73.9900
   },
   {
     id: 27,
-    name: "Thames Dental Clinic",
+    name: "East Side Dental Clinic",
     type: "Dentist",
-    address: "67 Blackfriars Road, London, SE1 8HA",
-    contact: "020 7928 5678",
-    latitude: 51.5080,
-    longitude: 0.1000
+    category: "Dentist",
+    address: "67 2nd Avenue, New York, NY 10003",
+    postcode: "10003",
+    contact: "(212) 555-0303",
+    latitude: 40.7280,
+    longitude: -73.9850
   },
   {
     id: 28,
-    name: "City Smile Dental",
+    name: "Financial District Smile Center",
     type: "Dentist",
-    address: "34 Cheapside, London, EC2V 6AF",
-    contact: "020 7606 6789",
-    latitude: 51.5130,
-    longitude: 0.0920
+    category: "Dentist",
+    address: "34 Pine Street, New York, NY 10005",
+    postcode: "10005",
+    contact: "(212) 555-0304",
+    latitude: 40.7070,
+    longitude: -74.0080
   },
   {
     id: 29,
-    name: "Soho Dental Practice",
+    name: "SoHo Dental Practice",
     type: "Dentist",
-    address: "56 Wardour Street, London, W1D 6QL",
-    contact: "020 7437 7890",
-    latitude: 51.5125,
-    longitude: 0.1325
+    category: "Dentist",
+    address: "56 Prince Street, New York, NY 10012",
+    postcode: "10012",
+    contact: "(212) 555-0305",
+    latitude: 40.7230,
+    longitude: -73.9980
   },
   {
     id: 30,
-    name: "Marylebone Dental Care",
+    name: "Upper East Side Dental",
     type: "Dentist",
-    address: "89 Marylebone Lane, London, W1U 2PA",
-    contact: "020 7486 8901",
-    latitude: 51.5190,
-    longitude: 0.1510
+    category: "Dentist",
+    address: "89 York Avenue, New York, NY 10028",
+    postcode: "10028",
+    contact: "(212) 555-0306",
+    latitude: 40.7750,
+    longitude: -73.9500
   },
   {
     id: 31,
-    name: "Camden Dental Surgery",
+    name: "Chelsea Dental Surgery",
     type: "Dentist",
-    address: "23 Camden High Street, London, NW1 7JE",
-    contact: "020 7387 9012",
-    latitude: 51.5410,
-    longitude: 0.1310
+    category: "Dentist",
+    address: "23 9th Avenue, New York, NY 10014",
+    postcode: "10014",
+    contact: "(212) 555-0307",
+    latitude: 40.7400,
+    longitude: -74.0050
   },
   {
     id: 32,
-    name: "Islington Dental Practice",
+    name: "Midtown Dental Practice",
     type: "Dentist",
-    address: "45 Upper Street, London, N1 0PN",
-    contact: "020 7359 0123",
-    latitude: 51.5360,
-    longitude: 0.1060
+    category: "Dentist",
+    address: "45 6th Avenue, New York, NY 10011",
+    postcode: "10011",
+    contact: "(212) 555-0308",
+    latitude: 40.7350,
+    longitude: -74.0000
   },
   {
     id: 33,
-    name: "Kings Cross Dental",
+    name: "Upper West Side Dental",
     type: "Dentist",
-    address: "12 Caledonian Road, London, N1 9DX",
-    contact: "020 7278 1234",
-    latitude: 51.5310,
-    longitude: 0.1210
+    category: "Dentist",
+    address: "12 West End Avenue, New York, NY 10023",
+    postcode: "10023",
+    contact: "(212) 555-0309",
+    latitude: 40.7750,
+    longitude: -73.9850
   },
   {
     id: 34,
-    name: "Hackney Dental Care",
+    name: "Brooklyn Heights Dental",
     type: "Dentist",
-    address: "78 Kingsland High Street, London, E8 2NS",
-    contact: "020 8525 2345",
-    latitude: 51.5440,
-    longitude: 0.0570
+    category: "Dentist",
+    address: "78 Remsen Street, Brooklyn, NY 11201",
+    postcode: "11201",
+    contact: "(718) 555-0310",
+    latitude: 40.6940,
+    longitude: -73.9950
   },
   {
     id: 35,
-    name: "Tower Bridge Dental",
+    name: "Queens Dental Care",
     type: "Dentist",
-    address: "34 Bermondsey Street, London, SE1 3UD",
-    contact: "020 7403 3456",
-    latitude: 51.5030,
-    longitude: 0.0810
+    category: "Dentist",
+    address: "34 Jackson Avenue, Queens, NY 11101",
+    postcode: "11101",
+    contact: "(718) 555-0311",
+    latitude: 40.7480,
+    longitude: -73.9380
   },
   {
     id: 36,
-    name: "Greenwich Dental Practice",
+    name: "Bronx Dental Practice",
     type: "Dentist",
-    address: "12 Greenwich Church Street, London, SE10 9BJ",
-    contact: "020 8858 4567",
-    latitude: 51.4790,
-    longitude: 0.0010
+    category: "Dentist",
+    address: "12 149th Street, Bronx, NY 10451",
+    postcode: "10451",
+    contact: "(718) 555-0312",
+    latitude: 40.8180,
+    longitude: -73.9220
   },
   
-  // Optician Services (10+)
+  // Optician Services (12)
   {
     id: 37,
-    name: "Westminster Opticians",
+    name: "Manhattan Vision Center",
     type: "Optician",
-    address: "45 Victoria Street, London, SW1E 6QT",
-    contact: "020 7222 5678",
-    latitude: 51.4952,
-    longitude: 0.1352
+    category: "Optician",
+    address: "45 Park Avenue South, New York, NY 10016",
+    postcode: "10016",
+    contact: "(212) 555-0401",
+    latitude: 40.7420,
+    longitude: -73.9850
   },
   {
     id: 38,
-    name: "Central London Vision Care",
+    name: "Central Park Opticians",
     type: "Optician",
-    address: "123 Oxford Street, London, W1D 2HX",
-    contact: "020 7636 6789",
-    latitude: 51.5155,
-    longitude: 0.1415
+    category: "Optician",
+    address: "123 Madison Avenue, New York, NY 10016",
+    postcode: "10016",
+    contact: "(212) 555-0402",
+    latitude: 40.7480,
+    longitude: -73.9820
   },
   {
     id: 39,
-    name: "Thames Eye Care",
+    name: "East Side Eye Care",
     type: "Optician",
-    address: "67 London Bridge Street, London, SE1 9RT",
-    contact: "020 7403 7890",
-    latitude: 51.5060,
-    longitude: 0.0850
+    category: "Optician",
+    address: "67 1st Avenue, New York, NY 10009",
+    postcode: "10009",
+    contact: "(212) 555-0403",
+    latitude: 40.7280,
+    longitude: -73.9800
   },
   {
     id: 40,
-    name: "City Opticians",
+    name: "Downtown Opticians",
     type: "Optician",
-    address: "34 Leadenhall Street, London, EC3V 1LR",
-    contact: "020 7626 8901",
-    latitude: 51.5140,
-    longitude: 0.0830
+    category: "Optician",
+    address: "34 Nassau Street, New York, NY 10038",
+    postcode: "10038",
+    contact: "(212) 555-0404",
+    latitude: 40.7100,
+    longitude: -74.0080
   },
   {
     id: 41,
-    name: "Covent Garden Opticians",
+    name: "SoHo Vision Center",
     type: "Optician",
-    address: "56 James Street, London, WC2E 8BT",
-    contact: "020 7836 9012",
-    latitude: 51.5120,
-    longitude: 0.1240
+    category: "Optician",
+    address: "56 Mercer Street, New York, NY 10012",
+    postcode: "10012",
+    contact: "(212) 555-0405",
+    latitude: 40.7220,
+    longitude: -73.9980
   },
   {
     id: 42,
-    name: "Soho Vision Centre",
+    name: "Upper East Side Opticians",
     type: "Optician",
-    address: "23 Frith Street, London, W1D 4RF",
-    contact: "020 7437 0123",
-    latitude: 51.5135,
-    longitude: 0.1325
+    category: "Optician",
+    address: "23 3rd Avenue, New York, NY 10021",
+    postcode: "10021",
+    contact: "(212) 555-0406",
+    latitude: 40.7700,
+    longitude: -73.9550
   },
   {
     id: 43,
-    name: "Regent's Park Opticians",
+    name: "Chelsea Eye Care",
     type: "Optician",
-    address: "89 Great Portland Street, London, W1W 7LT",
-    contact: "020 7486 1234",
-    latitude: 51.5210,
-    longitude: 0.1430
+    category: "Optician",
+    address: "89 8th Avenue, New York, NY 10011",
+    postcode: "10011",
+    contact: "(212) 555-0407",
+    latitude: 40.7440,
+    longitude: -74.0020
   },
   {
     id: 44,
-    name: "Camden Eye Care",
+    name: "Midtown Vision Center",
     type: "Optician",
-    address: "45 Camden Road, London, NW1 9DP",
-    contact: "020 7387 2345",
-    latitude: 51.5425,
-    longitude: 0.1285
+    category: "Optician",
+    address: "45 42nd Street, New York, NY 10036",
+    postcode: "10036",
+    contact: "(212) 555-0408",
+    latitude: 40.7550,
+    longitude: -73.9850
   },
   {
     id: 45,
-    name: "Islington Opticians",
+    name: "Upper West Side Opticians",
     type: "Optician",
-    address: "23 Upper Street, London, N1 0PN",
-    contact: "020 7359 3456",
-    latitude: 51.5355,
-    longitude: 0.1055
+    category: "Optician",
+    address: "23 Broadway, New York, NY 10025",
+    postcode: "10025",
+    contact: "(212) 555-0409",
+    latitude: 40.7900,
+    longitude: -73.9700
   },
   {
     id: 46,
-    name: "Kings Cross Vision",
+    name: "Brooklyn Heights Vision",
     type: "Optician",
-    address: "56 Pentonville Road, London, N1 9HF",
-    contact: "020 7278 4567",
-    latitude: 51.5305,
-    longitude: 0.1225
+    category: "Optician",
+    address: "56 Court Street, Brooklyn, NY 11201",
+    postcode: "11201",
+    contact: "(718) 555-0410",
+    latitude: 40.6920,
+    longitude: -73.9930
   },
   {
     id: 47,
-    name: "Hackney Opticians",
+    name: "Queens Opticians",
     type: "Optician",
-    address: "12 Mare Street, London, E8 4RT",
-    contact: "020 8525 5678",
-    latitude: 51.5455,
-    longitude: 0.0555
+    category: "Optician",
+    address: "12 Queens Plaza, Queens, NY 11101",
+    postcode: "11101",
+    contact: "(718) 555-0411",
+    latitude: 40.7520,
+    longitude: -73.9370
   },
   {
     id: 48,
-    name: "Tower Bridge Eye Care",
+    name: "Bronx Eye Care",
     type: "Optician",
-    address: "34 Tower Bridge Road, London, SE1 3TW",
-    contact: "020 7403 6789",
-    latitude: 51.5042,
-    longitude: 0.0752
+    category: "Optician",
+    address: "34 3rd Avenue, Bronx, NY 10455",
+    postcode: "10455",
+    contact: "(718) 555-0412",
+    latitude: 40.8150,
+    longitude: -73.9150
   }
 ];
-
