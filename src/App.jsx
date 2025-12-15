@@ -24,113 +24,58 @@ function App() {
     return uniqueCategories;
   }, [allServices]);
 
-  // Optimized search with category filter, normalization, and Levenshtein distance
+  // Unified relevance filter with normalization and Levenshtein-based scoring
   const filteredAndSortedResults = useMemo(() => {
-    // Step 1: Filter by category
-    let filtered = selectedCategory === 'All' 
-      ? allServices 
-      : allServices.filter(service => service.category === selectedCategory);
+    const normalizedInput = searchInput.trim().replace(/\s+/g, '').toUpperCase();
 
-    // Step 2: If no search input, return filtered results
-    const normalizedInput = searchInput.trim().replace(/\s/g, '').toUpperCase();
+    // Apply category filter first
+    const categoryFiltered =
+      selectedCategory === 'All'
+        ? allServices
+        : allServices.filter(service => service.category === selectedCategory);
+
+    // If there is no search input, return the category-filtered list
     if (!normalizedInput) {
-      return filtered;
+      return categoryFiltered;
     }
 
-    // Step 3: Calculate Levenshtein distance for each service with hybrid scoring
-    const scored = filtered.map(service => {
-      // Helper function to calculate smart fuzzy distance for service names
-      const calculateNameDistance = (name, input) => {
-        const normalizedName = (name || '').replace(/\s/g, '').toUpperCase();
-        
-        // Substring Priority: If name includes input, it's a perfect match (distance 0)
-        if (normalizedName.includes(input)) {
-          return 0;
-        }
-        
-        // Word Tokenization: Split name into words and find best match
-        // Split by spaces and common separators, then filter out empty strings
-        const words = name.split(/[\s\-_]+/).filter(word => word.length > 0);
-        
-        if (words.length === 0) {
-          // Fallback to direct comparison if no words found
-          return levenshtein(input, normalizedName);
-        }
-        
-        // Calculate distance against each word and take the minimum
-        const wordDistances = words.map(word => {
-          const normalizedWord = word.replace(/\s/g, '').toUpperCase();
-          return levenshtein(input, normalizedWord);
-        });
-        
-        return Math.min(...wordDistances);
-      };
-      
-      // Calculate distance for name (smart fuzzy search)
-      const normalizedName = (service.name || '').replace(/\s/g, '').toUpperCase();
-      const distName = calculateNameDistance(service.name, normalizedInput);
-      
-      // Calculate distance for postcode (direct comparison)
-      const normalizedPostcode = (service.postcode || '').replace(/\s/g, '').toUpperCase();
-      const distPostcode = normalizedPostcode ? levenshtein(normalizedInput, normalizedPostcode) : Infinity;
-      
-      // Calculate distance for address (direct comparison)
-      const normalizedAddress = (service.address || '').replace(/\s/g, '').toUpperCase();
-      const distAddress = normalizedAddress ? levenshtein(normalizedInput, normalizedAddress) : Infinity;
-      
-      // Final score: best (lowest) score across all three fields
-      const distance = Math.min(distName, distPostcode, distAddress);
-      const exactMatch = distance === 0;
-      
-      return {
-        ...service,
-        distance,
-        exactMatch
-      };
-    });
+    const scored = categoryFiltered
+      .map(service => {
+        const normalizedName = (service.name || '').replace(/\s+/g, '').toUpperCase();
+        const normalizedAddress = (service.address || '').replace(/\s+/g, '').toUpperCase();
+        const normalizedPostcode = (service.postcode || '').replace(/\s+/g, '').toUpperCase();
 
-    // Step 4: Sort by exact match first, then by distance (ascending)
-    scored.sort((a, b) => {
-      if (a.exactMatch && !b.exactMatch) return -1;
-      if (!a.exactMatch && b.exactMatch) return 1;
-      return a.distance - b.distance;
-    });
+        const distName = normalizedName ? levenshtein(normalizedInput, normalizedName) : Infinity;
+        const distAddress = normalizedAddress ? levenshtein(normalizedInput, normalizedAddress) : Infinity;
+        const distPostcode = normalizedPostcode ? levenshtein(normalizedInput, normalizedPostcode) : Infinity;
 
-    // Step 5: Apply relevance threshold filter
-    // Keep items only if they meet relevance criteria
-    const relevanceThreshold = 3;
-    const relevantResults = scored.filter(service => {
-      // Edge case: If search input is empty, show all items (already handled earlier, but double-check)
-      if (!normalizedInput) {
-        return true;
-      }
+        const isNameMatch = normalizedName.includes(normalizedInput) || distName <= 2;
+        const isAddressMatch = normalizedAddress.includes(normalizedInput) || distAddress <= 2;
+        const isPostcodeMatch =
+          normalizedPostcode &&
+          (normalizedPostcode.startsWith(normalizedInput) || normalizedPostcode === normalizedInput);
 
-      // Keep if it's an exact match
-      if (service.exactMatch) {
-        return true;
-      }
+        const distance = Math.min(distName, distAddress, distPostcode);
+        const exactMatch =
+          normalizedName === normalizedInput ||
+          normalizedAddress === normalizedInput ||
+          normalizedPostcode === normalizedInput;
 
-      // Keep if it contains the search string as a substring in any field
-      const normalizedName = (service.name || '').replace(/\s/g, '').toUpperCase();
-      const normalizedPostcode = (service.postcode || '').replace(/\s/g, '').toUpperCase();
-      const normalizedAddress = (service.address || '').replace(/\s/g, '').toUpperCase();
-      
-      if (normalizedName.includes(normalizedInput) || 
-          normalizedPostcode.includes(normalizedInput) || 
-          normalizedAddress.includes(normalizedInput)) {
-        return true;
-      }
+        return {
+          ...service,
+          distance,
+          exactMatch,
+          isNameMatch,
+          isAddressMatch,
+          isPostcodeMatch,
+        };
+      })
+      .filter(service => service.isNameMatch || service.isAddressMatch || service.isPostcodeMatch);
 
-      // Keep if Levenshtein distance is low (<= 3) - allows for small typos
-      if (service.distance <= relevanceThreshold) {
-        return true;
-      }
+    // Sort by closest Levenshtein distance; exact matches naturally come first with distance 0
+    scored.sort((a, b) => a.distance - b.distance);
 
-      // Otherwise, filter out (not relevant enough)
-      return false;
-    });
-
-    return relevantResults;
+    return scored;
   }, [allServices, selectedCategory, searchInput]);
 
   // Clear search and category
