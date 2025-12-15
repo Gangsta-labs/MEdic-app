@@ -2,6 +2,7 @@
   "name": "nhs-service-locator",
   "version": "1.0.0",
   "description": "NHS Service Locator Web App",
+  "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
